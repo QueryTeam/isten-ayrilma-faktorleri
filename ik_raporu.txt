@@ -1,0 +1,43 @@
+**ÇALIŞAN BAĞLILIĞI VE İŞTEN AYRILMA TAHMİN RAPORU**
+
+---
+
+### 1. Modelin Güvenilirliği: Görünene Değil, Detaya Odaklanalım
+
+Modelimiz ilk bakışta **%86 genel başarı oranı** ile oldukça yüksek bir performans sergiliyor gibi görünmektedir. Ancak bu oran yanıltıcı olabilir:
+
+* **Kalanları Tespit Etmede Kusursuz:** Şirkette kalacak çalışanları neredeyse hatasız (%99’un üzerinde) öngörebiliyoruz.
+* **Ayrılanları Yakalamada Ciddi Eksiklik:** Asıl odak noktamız olan *“ayrılma riski taşıyanlar”* söz konusu olduğunda modelimiz zayıf kalmaktadır. Geçmiş dönemde fiilen işten ayrılan **71 çalışanın yalnızca 11’ini (%15’ini)** önceden yakalayabilmiş; **60 çalışanın ayrılışını ise öngörememiştir.**
+* **Güçlü Yönü:** Model bir çalışanın “ayrılacağını” işaret ediyorsa, bu tahminin doğru çıkma olasılığı **%92** gibi çok yüksek bir kesinliğe sahiptir. 
+
+**Özetle:** Model her ayrılacak kişiyi yakalayamıyor (birçoğunu kaçırıyor); fakat **“Bu çalışan ayrılabilir” dediğinde yanılma ihtimali çok düşük**. Bu nedenle modelin alarm verdiği her çalışanı acil ve öncelikli bir vaka olarak ele almalıyız.
+
+---
+
+### 2. Ayrılmayı Tetikleyen ve Şirkette Tutmayı Sağlayan Faktörler
+
+#### Ayrılmayı En Çok Tetikleyen 3 Risk Faktörü:
+1. **Yoğun Fazla Mesai (Etki Payı: %55.7):** Ayrılma kararlarının yarısından fazlasını doğrudan etkileyen en kritik unsurdur. Çalışanların tükenmişlik yaşaması en büyük kaybımızdır.
+2. **Ev-İş Arasındaki Mesafe (Etki Payı: %22.1):** Yolda geçen sürenin uzaması, çalışanların alternatif iş fırsatlarına yönelmesinde ikinci büyük etkendir.
+3. **Medeni Durum / Hayat Döngüsü Değişimleri (Etki Payı: %19.6):** Çalışanların kişisel sorumlulukları ve yaşam evreleri iş-yaşam dengesi beklentilerini doğrudan etkilemektedir.
+
+#### Şirkette Kalmayı Güçlendiren 3 Koruyucu Faktör:
+1. **İş Tatmini:** Çalışanın yaptığı işin niteliğinden ve amacından duyduğu memnuniyet.
+2. **Süreçlere ve Kararlara Katılım (Aidiyet):** Çalışanın fikirlerinin dinlenmesi ve sorumluluk alanının genişletilmesi.
+3. **Çalışma Ortamı ve Kültürü:** Departman içi huzur, fiziksel şartlar ve sağlıklı ekip iletişimi.
+
+---
+
+### 3. Örnek Çalışan Değerlendirmeleri ve İK Aksiyon Planı
+
+* **Örnek Çalışan 1 (Ayrılma Riski: %59.9 - Orta/Yüksek Risk)**
+  * **Durum:** Kritik eşiği aşmış durumda; ayrılma ihtimali kalma ihtimalinden daha yüksek.
+  * **İK Aksiyonu:** İlk 2 hafta içinde doğrudan bir “Bağlılık Görüşmesi” (Stay Interview) planlanmalıdır. Fazla mesai durumu gözden geçirilmeli, iş yükünün dengelenmesi ve rol içi beklentilerinin dinlenmesi sağlanmalıdır.
+
+* **Örnek Çalışan 2 (Ayrılma Riski: %70.8 - Kritik Yüksek Risk)**
+  * **Durum:** Ciddi anlamda şirket dışına odaklanmış, ayrılma kararı arifesinde bir çalışan.
+  * **İK Aksiyonu:** Acil müdahale gerektirir. Birinci yöneticisiyle derhal temas kurulmalıdır. Eğer ev-iş mesafesi uzaksa haftalık 1-2 gün evden çalışma (hibrit model) esnekliği tanınmalı; mesai yükü derhal hafifletilmeli ve çalışana kendisini değerli hissettirecek özel bir gelişim/proje alanı açılmalıdır.
+
+* **Örnek Çalışan 3 (Ayrılma Riski: %2.9 - Güvende / Sadık)**
+  * **Durum:** Şirkete bağlılığı çok yüksek; mevcut şartlarından oldukça memnun.
+  * **İK Aksiyonu:** Bu aşamada acil bir eylem gerekmemektedir. Mevcut motivasyonunu ve çalışma ortamından aldığı tatmini korumak, başarılarını takdir etmek yeterlidir. Bu çalışanımız, departman içi mentorluk veya ekip içi motivatör rollerinde değerlendirilebilir."
