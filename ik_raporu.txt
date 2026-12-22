@@ -1,43 +1,46 @@
-**ÇALIŞAN BAĞLILIĞI VE İŞTEN AYRILMA TAHMİN RAPORU**
+**Kıdemli İK Veri Analisti Notu:** Sayın İK Yöneticim, şirketimizdeki istifa risklerini önceden görebilmek ve doğru zamanda müdahale edebilmek amacıyla yürüttüğümüz veri analizi çalışmasının sonuçlarını aşağıda özetliyorum. Raporu teknik detaylardan arındırarak, doğrudan karar alabileceğiniz ve aksiyona geçebileceğiniz bir formatta hazırladım.
 
 ---
 
-### 1. Modelin Güvenilirliği: Görünene Değil, Detaya Odaklanalım
+# ORTAK İŞTEN AYRILMA RİSK RAPORU
 
-Modelimiz ilk bakışta **%86 genel başarı oranı** ile oldukça yüksek bir performans sergiliyor gibi görünmektedir. Ancak bu oran yanıltıcı olabilir:
-
-* **Kalanları Tespit Etmede Kusursuz:** Şirkette kalacak çalışanları neredeyse hatasız (%99’un üzerinde) öngörebiliyoruz.
-* **Ayrılanları Yakalamada Ciddi Eksiklik:** Asıl odak noktamız olan *“ayrılma riski taşıyanlar”* söz konusu olduğunda modelimiz zayıf kalmaktadır. Geçmiş dönemde fiilen işten ayrılan **71 çalışanın yalnızca 11’ini (%15’ini)** önceden yakalayabilmiş; **60 çalışanın ayrılışını ise öngörememiştir.**
-* **Güçlü Yönü:** Model bir çalışanın “ayrılacağını” işaret ediyorsa, bu tahminin doğru çıkma olasılığı **%92** gibi çok yüksek bir kesinliğe sahiptir. 
-
-**Özetle:** Model her ayrılacak kişiyi yakalayamıyor (birçoğunu kaçırıyor); fakat **“Bu çalışan ayrılabilir” dediğinde yanılma ihtimali çok düşük**. Bu nedenle modelin alarm verdiği her çalışanı acil ve öncelikli bir vaka olarak ele almalıyız.
+## 1. Analizde Kullanılan Yöntemler ve Nedenleri
+Çalışanlarımızın şirketten ayrılma eğilimlerini öngörmek için yapay zekanın en güvenilir iki farklı yaklaşımını bir arada kullandık:
+*   **Lojistik Regresyon (Şeffaf Neden-Sonuç Analizi):** Hangi faktörün riski artırıp hangisinin azalttığını net rakamlarla gösteren doğrusal bir yöntemdir. Her bir sebebin risk üzerindeki payını şeffaf bir şekilde görmemizi sağlar.
+*   **Random Forest (Çok Boyutlu Risk Avcısı):** Yüzlerce karar ağacından oluşan bir topluluk modelidir. Çalışanların yaşadığı karmaşık sorunları (örneğin: uzun saatler çalışmanın düşük maaşla birleşmesi gibi) ve verideki dengesizlikleri gözden kaçırmamak için özellikle "dengelenmiş" özel bir ayarla kullandık.
+*   **Neden İkisi Birden?:** Tek bir modele güvenmek yerine, hem şeffaflığı (Lojistik Regresyon) hem de gizli riskleri yakalama gücünü (Random Forest) harmanlayarak en doğru ve hataya kapalı risk haritasını çıkarmayı hedefledik.
 
 ---
 
-### 2. Ayrılmayı Tetikleyen ve Şirkette Tutmayı Sağlayan Faktörler
+## 2. Örnek Çalışan Analizi Sonuçları (Örnek Çalışan 2)
+Şu an risk altında olduğunu tespit ettiğimiz **Örnek Çalışan 2** için model sonuçlarımız şu şekildedir:
 
-#### Ayrılmayı En Çok Tetikleyen 3 Risk Faktörü:
-1. **Yoğun Fazla Mesai (Etki Payı: %55.7):** Ayrılma kararlarının yarısından fazlasını doğrudan etkileyen en kritik unsurdur. Çalışanların tükenmişlik yaşaması en büyük kaybımızdır.
-2. **Ev-İş Arasındaki Mesafe (Etki Payı: %22.1):** Yolda geçen sürenin uzaması, çalışanların alternatif iş fırsatlarına yönelmesinde ikinci büyük etkendir.
-3. **Medeni Durum / Hayat Döngüsü Değişimleri (Etki Payı: %19.6):** Çalışanların kişisel sorumlulukları ve yaşam evreleri iş-yaşam dengesi beklentilerini doğrudan etkilemektedir.
+*   **Lojistik Regresyon Risk Tahmini:** %70.8 
+    *(Bu modelin genel başarı oranı %86.2'dir; ancak ayrılmak isteyen çalışanların sadece %15.5'ini yakalayabilen temkinli bir yapıdır).*
+*   **Random Forest Risk Tahmini:** %64.2 
+    *(Bu modelin genel başarı oranı %85.0'dır; ayrılmak isteyen çalışanların ise %47.9 gibi çok daha yüksek bir oranını yakalayabilen duyarlı bir yapıdır).*
+*   **Ortalama İşten Ayrılma Riski:** **%67.5 (YÜKSEK RİSK)**
 
-#### Şirkette Kalmayı Güçlendiren 3 Koruyucu Faktör:
-1. **İş Tatmini:** Çalışanın yaptığı işin niteliğinden ve amacından duyduğu memnuniyet.
-2. **Süreçlere ve Kararlara Katılım (Aidiyet):** Çalışanın fikirlerinin dinlenmesi ve sorumluluk alanının genişletilmesi.
-3. **Çalışma Ortamı ve Kültürü:** Departman içi huzur, fiziksel şartlar ve sağlıklı ekip iletişimi.
+**Modellerin Uzlaşması Ne Anlama Geliyor?** 
+İki modelimiz de bu çalışan için "Yüksek Risk" konusunda hemfikirdir (%67.5 ortalama). Lojistik Regresyon, mevcut durumu doğrusal olarak okuyup biraz daha yüksek bir alarm verirken; Random Forest geçmişteki karmaşık örüntüleri hesaba katarak temkinli ama güçlü bir risk skoru üretmiştir. Sonuç olarak, bu çalışanın şirketimizden ayrılma olasılığı oldukça yüksektir ve acil müdahale gerektirir.
 
 ---
 
-### 3. Örnek Çalışan Değerlendirmeleri ve İK Aksiyon Planı
+## 3. Riski Tetikleyen Faktörler ve İK Aksiyonları
 
-* **Örnek Çalışan 1 (Ayrılma Riski: %59.9 - Orta/Yüksek Risk)**
-  * **Durum:** Kritik eşiği aşmış durumda; ayrılma ihtimali kalma ihtimalinden daha yüksek.
-  * **İK Aksiyonu:** İlk 2 hafta içinde doğrudan bir “Bağlılık Görüşmesi” (Stay Interview) planlanmalıdır. Fazla mesai durumu gözden geçirilmeli, iş yükünün dengelenmesi ve rol içi beklentilerinin dinlenmesi sağlanmalıdır.
+Analizimiz, çalışanların ayrılma kararlarında en çok etkili olan etkenleri iki farklı bakış açısıyla ortaya koydu:
 
-* **Örnek Çalışan 2 (Ayrılma Riski: %70.8 - Kritik Yüksek Risk)**
-  * **Durum:** Ciddi anlamda şirket dışına odaklanmış, ayrılma kararı arifesinde bir çalışan.
-  * **İK Aksiyonu:** Acil müdahale gerektirir. Birinci yöneticisiyle derhal temas kurulmalıdır. Eğer ev-iş mesafesi uzaksa haftalık 1-2 gün evden çalışma (hibrit model) esnekliği tanınmalı; mesai yükü derhal hafifletilmeli ve çalışana kendisini değerli hissettirecek özel bir gelişim/proje alanı açılmalıdır.
+*   **Riski Artıran Ana Faktörler:** 
+    *   **Fazla Mesai (`OverTime`):** Her iki modelde de ayrılığın en büyük tetikleyicisi olarak zirvede yer alıyor (Lojistik Regresyonda en yüksek risk puanına sahip, Random Forest'ta ise %10.2 ile en önemli 1. faktör).
+    *   **Maddi ve Kariyer Beklentileri:** Düşük aylık gelir, eve uzaklık (`DistanceFromHome`), uzun süredir terfi alamama (`YearsSinceLastPromotion`) ve medeni durum risk basamaklarını tırmandıran diğer unsurlar.
+*   **Elde Tutucu (Sadakati Artıran) Faktörler:** 
+    *   İş tatmini (`JobSatisfaction`), işe bağlılık (`JobInvolvement`), çalışma ortamından memnuniyet (`EnvironmentSatisfaction`) ve mevcut rolünde/yöneticisiyle geçirdiği süre riskleri güçlü bir şekilde düşüren unsurlardır.
 
-* **Örnek Çalışan 3 (Ayrılma Riski: %2.9 - Güvende / Sadık)**
-  * **Durum:** Şirkete bağlılığı çok yüksek; mevcut şartlarından oldukça memnun.
-  * **İK Aksiyonu:** Bu aşamada acil bir eylem gerekmemektedir. Mevcut motivasyonunu ve çalışma ortamından aldığı tatmini korumak, başarılarını takdir etmek yeterlidir. Bu çalışanımız, departman içi mentorluk veya ekip içi motivatör rollerinde değerlendirilebilir."
+### İK İçin Acil Aksiyon Planı (Somut Adımlar):
+
+1.  **Fazla Mesai Yükünün Dengelenmesi ve İş-Yaşam Dengesi:** 
+    *   *Aksiyon:* Özellikle risk grubundaki çalışanların (Örnek Çalışan 2 dahil) son dönemdeki mesai saatleri incelenmeli, iş yükü adaletsizliği varsa giderilmeli ve gerekirse departman içi iş takviyesi yapılmalıdır.
+2.  **Kritik Gözden Geçirme (Maaş ve Terfi):** 
+    *   *Aksiyon:* Uzun süredir terfi almamış veya piyasa ortalamasının altında kalan maaş alan riskli profiller için bir "iyileştirme ve kariyer yolu netleştirme" görüşmesi derhal planlanmalıdır.
+3.  **Yönetici ve Ortam Memnuniyetinin Artırılması:** 
+    *   *Aksiyon:* Çalışanın bağlılığını artıran en önemli unsurların (yönetici ilişkisi ve iş tatmini) zedelendiği noktaları tespit etmek için İK eşliğinde birebir (1on1) derinlemesine bir "bağlılık görüşmesi" gerçekleştirilmelidir.
